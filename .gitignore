@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ML artifacts
+*.pt
+*.pth
+checkpoints/
+data/
+data/MNIST/
+model/
+runs/
+
+# Logs / TensorBoard
+logs/
+*.log
+*.out.tfevents.*
+
+# Environment / secrets
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Project description docs
+*.docx
