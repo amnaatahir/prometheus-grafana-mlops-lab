@@ -1,0 +1,9 @@
+flask
+prometheus_client
+requests
+torch
+torchvision
+tensorboard
+numpy
+scipy
+gunicorn
