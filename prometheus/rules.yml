@@ -1,0 +1,33 @@
+groups:
+- name: ml-alerts
+  rules:
+  - alert: DataLakeUnavailable
+    expr: increase(datalake_unavailable[1m]) > 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: "Data Lake returned 503"
+
+  - alert: FeatureAdded
+    expr: increase(feature_added[1m]) > 0
+    labels:
+      severity: warning
+    annotations:
+      summary: "New feature observed in incoming records"
+
+  - alert: FeatureRemoved
+    expr: increase(feature_removed[1m]) > 0
+    labels:
+      severity: warning
+    annotations:
+      summary: "Feature removed from incoming records"
+
+  - alert: ModelAccuracyLow
+    expr: model_accuracy < 0.8
+    for: 0m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Model accuracy below 0.8"
+      description: "Trigger retrain or notify team"

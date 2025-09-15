@@ -1,0 +1,38 @@
+groups:
+- name: app_and_records_alerts
+  rules:
+  - alert: AppExporterDown
+    expr: up{job="app_exporter"} == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "App exporter is down"
+      description: "The application exporter (app-exporter) is not reachable."
+
+  - alert: RecordsExporterDown
+    expr: up{job="records_exporter"} == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Records metrics exporter is down"
+      description: "The exporter that polls /records is not reachable."
+
+  - alert: NoNewRecords
+    expr: time() - max_over_time(records_last_sample_timestamp_seconds[5m]) > 300
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "No new records in last 5 minutes"
+      description: "No updates from the data stream endpoint."
+
+  - alert: LowModelAccuracy
+    expr: model_accuracy < 0.8
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Model accuracy below threshold"
+      description: "model_accuracy is less than 0.8 (tune or retrain)."
