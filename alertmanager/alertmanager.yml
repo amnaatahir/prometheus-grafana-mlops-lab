@@ -1,0 +1,22 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname']
+  group_wait: 10s
+  group_interval: 5m
+  repeat_interval: 3h
+  receiver: slack_default
+
+receivers:
+- name: slack_default
+  slack_configs:
+  # Set the real webhook via the SLACK_WEBHOOK_URL environment variable (see .env.example).
+  # Do NOT commit a real webhook URL here.
+  - api_url: "https://hooks.slack.com/services/REPLACE_WITH_YOUR_WEBHOOK"
+    channel: "#new-channel"
+    text: |-
+      *Alert:* {{ .CommonAnnotations.summary }}
+      {{ range .Alerts }}
+      • *{{ .Labels.alertname }}* — {{ .Annotations.description }}
+      {{ end }}
